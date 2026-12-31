@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLEUR · Atelier Floral, Kokedamas &amp; Eventos · Tegucigalpa</title>
+  <meta name="description" content="FLEUR: arreglos florales de autor con lisianthus, ranunculus, rosas rosadas, dragón, baby's breath, follajes de montaña de Tegucigalpa y kokedamas." />
+
+  <!-- Open Graph alineado con preview.jpeg y URL HTTPS absoluta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FLEUR · Flores, Kokedamas &amp; Eventos" />
+  <meta property="og:description" content="Atelier floral en Tegucigalpa: lisianthus, ranunculus, rosas rosadas, follajes de montaña y kokedamas." />
+  <meta property="og:url" content="https://laserbeam-creator.github.io/fleur-hn/?v=7" />
+  <meta property="og:image" content="https://laserbeam-creator.github.io/fleur-hn/preview.jpeg?v=7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fdf7f8;
+      --surface: #ffffff;
+      --rose-pastel: #f6dce2;
+      --rose-mid: #d98a9c;
+      --rose-deep: #9c4f63;
+      --cream: #fffaf7;
+      --moss: #486151;
+      --moss-soft: #eaf1ec;
+      --ink: #2a2124;
+      --muted: #6f6166;
+      --border: rgba(42, 33, 36, 0.1);
+      --radius: 20px;
+      --shadow: 0 14px 36px rgba(156, 79, 99, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .hero-paris {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(217, 138, 156, 0.35) 0%, transparent 48%),
+        linear-gradient(135deg, #fdecef 0%, #f7d9e1 52%, #efe5e8 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      padding: 36px 0 38px;
+    }
+
+    .paris-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(156, 79, 99, 0.18);
+      color: var(--rose-deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .logo-fleur {
+      margin: 14px 0 6px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3rem, 7vw, 4.9rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .logo-fleur span {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-top: 8px;
+    }
+
+    .hero-copy {
+      margin: 12px 0 18px;
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 15px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: var(--moss);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .atelier-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(156, 79, 99, 0.18);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .atelier-card svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .atelier-caption {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--rose-deep);
+      margin: 0;
+    }
+
+    .atelier-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--rose-deep);
+      color: #fff;
+      border-color: var(--rose-deep);
+    }
+
+    .controls-right { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .search-input,
+    .payment-select {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(145deg, #fdecef 0%, #e7f0ea 100%);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-art {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 22px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.9), transparent 55%),
+        linear-gradient(135deg, #fae3e9 0%, #e5eee8 100%);
+    }
+
+    .thumb.is-fallback img { display: none; }
+    .thumb.is-fallback .thumb-art { display: flex; }
+
+    .thumb-art .fleur-mark {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      letter-spacing: 0.14em;
+      color: var(--rose-deep);
+      line-height: 1;
+    }
+
+    .thumb-art .piece-name {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .thumb-art .piece-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--moss);
+      max-width: 240px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rose-deep);
+      border: 1px solid rgba(156, 79, 99, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .price { font-size: 14px; font-weight: 700; color: var(--moss); white-space: nowrap; }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .notes {
+      font-size: 12px;
+      color: var(--moss);
+      background: var(--moss-soft);
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .actions { margin-top: auto; display: flex; gap: 8px; padding-top: 6px; }
+
+    .btn {
+      flex: 1;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--rose-deep); color: #fff; }
+    .btn-primary:hover { background: #7f3d4e; }
+    .btn-ghost { background: var(--rose-pastel); color: var(--rose-deep); flex: 0 0 auto; }
+
+    .section { margin-top: 44px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-card h3 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; }
+    .service-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .service-card .btn { margin-top: auto; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(42, 33, 36, 0.95);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 12px 18px;
+      z-index: 40;
+    }
+
+    .bottom-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .bottom-bar button {
+      background: var(--rose-mid);
+      color: #24161a;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 21, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-box { position: relative; max-width: 780px; width: 100%; text-align: center; }
+    .lightbox-box img { max-width: 100%; max-height: 80vh; border-radius: 16px; object-fit: contain; }
+
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; padding: 26px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-paris">
+    <div class="container hero-grid">
+      <div>
+        <span class="paris-kicker">Parisian Chic · Tegucigalpa &amp; Montañas</span>
+        <h1 class="logo-fleur">
+          FLEUR
+          <span>Atelier Floral &amp; Kokedama</span>
+        </h1>
+        <p class="hero-copy">
+          Diseños frescos con lisianthus, ranunculus, rosas rosadas, dragón, baby's breath y follajes recolectados en Tegucigalpa y sus montañas cercanas, junto con piezas vivas en técnica japonesa <strong>kokedama</strong>.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">Envíos en Tegucigalpa</span>
+          <span class="pill">Kokedama artesanal</span>
+          <span class="pill">Eventos &amp; bodas</span>
+        </div>
+      </div>
+
+      <aside class="atelier-card" aria-label="Mascota del estudio">
+        <svg viewBox="0 0 260 190" role="img" aria-label="Ilustración minimalista de shitzu con lazo rosa pastel">
+          <circle cx="130" cy="96" r="76" fill="#fdecef" />
+          <ellipse cx="130" cy="116" rx="46" ry="38" fill="#fffaf7" stroke="#d98a9c" stroke-width="2" />
+          <ellipse cx="86" cy="104" rx="20" ry="34" transform="rotate(14 86 104)" fill="#f3d6de" stroke="#9c4f63" stroke-width="1.5" />
+          <ellipse cx="174" cy="104" rx="20" ry="34" transform="rotate(-14 174 104)" fill="#f3d6de" stroke="#9c4f63" stroke-width="1.5" />
+          <circle cx="130" cy="92" r="36" fill="#ffffff" stroke="#d98a9c" stroke-width="2" />
+          <path d="M108 62 Q130 42 152 62 Q130 74 108 62 Z" fill="#e8b4c1" />
+          <circle cx="116" cy="94" r="4.2" fill="#2a2124" />
+          <circle cx="144" cy="94" r="4.2" fill="#2a2124" />
+          <ellipse cx="130" cy="104" rx="6.5" ry="4.5" fill="#2a2124" />
+          <path d="M122 112 Q130 119 138 112" fill="none" stroke="#9c4f63" stroke-width="2" stroke-linecap="round" />
+          <path d="M114 146 Q130 158 146 146" fill="none" stroke="#9c4f63" stroke-width="6" stroke-linecap="round" />
+          <circle cx="130" cy="152" r="6" fill="#d98a9c" />
+        </svg>
+        <p class="atelier-caption">“Bonheur en fleurs”</p>
+        <p class="atelier-sub">Espíritu joven, energía fresca &amp; nuestro shitzu guardián</p>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtros, búsqueda y pago">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">Todos</button>
+        <button class="filter-btn" data-category="arreglos">Arreglos</button>
+        <button class="filter-btn" data-category="kokedama">Kokedama</button>
+        <button class="filter-btn" data-category="clasicos">Rosas &amp; Clásicos</button>
+      </div>
+
+      <div class="controls-right">
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar flor o kokedama..." aria-label="Buscar en el catálogo" />
+        <select class="payment-select" id="paymentMethod" aria-label="Método de pago">
+          <option value="Transferencia bancaria">Transferencia bancaria</option>
+          <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+          <option value="Enlace de tarjeta BAC (consultar)">Enlace de tarjeta BAC (consultar)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="catalogGrid" aria-label="Catálogo de arreglos florales"></section>
+
+    <section class="section" id="servicios">
+      <div class="section-head">
+        <h2>Servicios brindados</h2>
+        <span style="font-size:13px;color:var(--muted);">Cotizaciones personalizadas por WhatsApp</span>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <span id="statusText">FLEUR · Pago: Transferencia bancaria</span>
+      <button type="button" id="generalWhatsappBtn">Cotizar en WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <div class="lightbox-box">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">×</button>
+      <img id="lightboxImg" src="" alt="Vista previa del arreglo" />
+    </div>
+  </div>
+
+  <script>
+    // Número codificado en Base64 (+50495042908) para no exponerlo en texto plano al cargar[cite: 2]
+    const WA_B64 = "NTA0OTUwNDI5MDg=";
+    const getWhatsappNumber = () => atob(WA_B64);
+
+    const CATALOG_ITEMS = [
+      {
+        id: "kokedama-bosque",
+        title: "Kokedama Bosque de Tegucigalpa",
+        category: "kokedama",
+        priceLabel: "Desde L 850",
+        badge: "Técnica japonesa",
+        notes: "Esfera de musgo y sustrato con helechos y follajes locales.",
+        desc: "Planta viva moldeada a mano sin maceta tradicional. Incluye guía breve de riego por inmersión.",
+        image: "https://livelongandplant.com/cdn/shop/files/DSC09757.jpg?v=1788623776&width=1500",
+        paymentUrl: ""
+      },
+      {
+        id: "bruma-montana",
+        title: "Bruma de Montaña",
+        category: "arreglos",
+        priceLabel: "Desde L 1,150",
+        badge: "Firma FLEUR",
+        notes: "Lisianthus, snapdragon (dragón), baby's breath y follajes de montaña.",
+        desc: "Composición fresca y etérea con movimiento natural, ideal para cumpleaños, agradecimientos o decorar mesas.",
+        image: "https://verdantfloral.com/wp-content/uploads/2018/04/12-720x480.jpg",
+        paymentUrl: ""
+      },
+      {
+        id: "kokedama-temporada",
+        title: "Kokedama Jardín de Temporada",
+        category: "kokedama",
+        priceLabel: "Desde L 1,050",
+        badge: "Edición limitada",
+        notes: "Base kokedama con acentos de ranunculus o lisianthus de temporada.",
+        desc: "Pieza híbrida entre escultura botánica japonesa y floristería de autor para escritorios o regalos especiales.",
+        image: "https://tetonwoodblooms.com/cdn/shop/products/il_794xN.2476780767_ozh2_2048x2048.jpg?v=1634651952",
+        paymentUrl: ""
+      },
+      {
+        id: "suspiro-rosado",
+        title: "Suspiro Rosado",
+        category: "clasicos",
+        priceLabel: "Desde L 1,350",
+        badge: "Más pedido",
+        notes: "Rosas rosadas, ranunculus, lisianthus y toque de baby's breath.",
+        desc: "Equilibrio romántico entre pétalos suaves y textura botánica, envuelto en papel artesanal o cerámica.",
+        image: "https://asset.bloomnation.com/c_fill%2Cd_vendor:global:catalog:product:image.png%2Cf_auto%2Cfl_preserve_transparency%2Ch_1400%2Cq_auto%2Cw_1400/v1/vendor/896/catalog/product/2/0/20240320073227_file_65fb39cb7cad3_65fb39e09b066.jpeg",
+        paymentUrl: ""
+      }
+    ];
+
+    const SERVICES = [
+      {
+        title: "Bodas y eventos sociales",
+        desc: "Ramos de novia, boutonnières, centros de mesa y ambientación con flores de temporada y follajes locales.",
+        cta: "Cotizar evento"
+      },
+      {
+        title: "Talleres de Kokedama",
+        desc: "Sesiones prácticas para grupos, marcas o cumpleaños donde aprendes a crear tu propia esfera de musgo.",
+        cta: "Consultar taller"
+      },
+      {
+        title: "Suscripción floral o botánica",
+        desc: "Entregas semanales o quincenales para hogares, estudios o clínicas en Tegucigalpa.",
+        cta: "Ver planes"
+      },
+      {
+        title: "Diseño a medida y corporativo",
+        desc: "Detalles de bienvenida, activaciones y arreglos personalizados según paleta y presupuesto.",
+        cta: "Solicitar propuesta"
+      }
+    ];
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const servicesGrid = document.getElementById("servicesGrid");
+    const paymentSelect = document.getElementById("paymentMethod");
+    const searchInput = document.getElementById("searchInput");
+    const statusText = document.getElementById("statusText");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    let activeCategory = "all";
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${getWhatsappNumber()}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function renderCatalog() {
+      const q = searchInput.value.trim().toLowerCase();
+      const items = CATALOG_ITEMS.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchText = !q || `${item.title} ${item.notes} ${item.desc}`.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!items.length) {
+        catalogGrid.innerHTML = `<p style="grid-column:1/-1;color:var(--muted);">No hay arreglos que coincidan con ese filtro.</p>`;
+        return;
+      }
+
+      catalogGrid.innerHTML = items.map((item) => `
+        <article class="card">
+          <div class="thumb" data-id="${item.id}">
+            <span class="badge">${item.badge}</span>
+            <img src="${item.image}" alt="${item.title}" decoding="async" referrerpolicy="no-referrer" />
+            <div class="thumb-art">
+              <div class="fleur-mark">FLEUR</div>
+              <div class="piece-name">${item.title}</div>
+              <div class="piece-meta">${item.notes}</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">${item.title}</h3>
+              <span class="price">${item.priceLabel}</span>
+            </div>
+            <p class="card-desc">${item.desc}</p>
+            <div class="notes">${item.notes}</div>
+            <div class="actions">
+              <button class="btn btn-primary" data-order="${item.id}">Pedir por WhatsApp</button>
+              <button class="btn btn-ghost" data-zoom="${item.id}">Ver</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      catalogGrid.querySelectorAll(".thumb").forEach((thumb) => {
+        const img = thumb.querySelector("img");
+        img.addEventListener("load", () => thumb.classList.remove("is-fallback"), { once: true });
+        img.addEventListener("error", () => thumb.classList.add("is-fallback"), { once: true });
+      });
+    }
+
+    function renderServices() {
+      servicesGrid.innerHTML = SERVICES.map((srv) => `
+        <article class="service-card">
+          <h3>${srv.title}</h3>
+          <p>${srv.desc}</p>
+          <button class="btn btn-primary" data-service="${srv.title}">${srv.cta}</button>
+        </article>
+      `).join("");
+    }
+
+    function updateStatus() {
+      statusText.textContent = `FLEUR · Pago: ${paymentSelect.value}`;
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog();
+    });
+
+    searchInput.addEventListener("input", renderCatalog);
+    paymentSelect.addEventListener("change", updateStatus);
+
+    catalogGrid.addEventListener("click", (e) => {
+      const orderBtn = e.target.closest("[data-order]");
+      if (orderBtn) {
+        const item = CATALOG_ITEMS.find((i) => i.id === orderBtn.dataset.order);
+        if (!item) return;
+        if (paymentSelect.value.startsWith("Enlace de tarjeta") && item.paymentUrl) {
+          window.open(item.paymentUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        const msg = `Hola FLEUR, me interesa "${item.title}" (${item.priceLabel}). Pago: ${paymentSelect.value}. ¿Disponibilidad en Tegucigalpa?`;
+        openWhatsApp(msg);
+        return;
+      }
+
+      const zoomBtn = e.target.closest("[data-zoom], .thumb");
+      if (zoomBtn) {
+        const card = zoomBtn.closest(".card");
+        const thumb = card?.querySelector(".thumb");
+        const img = card?.querySelector("img");
+        if (!thumb || thumb.classList.contains("is-fallback") || !img) return;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightbox.classList.add("open");
+      }
+    });
+
+    servicesGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-service]");
+      if (!btn) return;
+      const msg = `Hola FLEUR, quisiera cotizar "${btn.dataset.service}". Pago: ${paymentSelect.value}. Fecha y lugar en Tegucigalpa: `;
+      openWhatsApp(msg);
+    });
+
+    document.getElementById("generalWhatsappBtn").addEventListener("click", () => {
+      openWhatsApp(`Hola FLEUR, quiero hacer una consulta. Pago: ${paymentSelect.value}.`);
+    });
+
+    function closeLightbox() { lightbox.classList.remove("open"); }
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    renderCatalog();
+    renderServices();
+    updateStatus();
+  </script>
+</body>
+</html>
