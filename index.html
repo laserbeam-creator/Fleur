@@ -6,12 +6,22 @@
   <title>FLEUR · Atelier Floral, Kokedamas &amp; Eventos · Tegucigalpa</title>
   <meta name="description" content="FLEUR: arreglos florales de autor con lisianthus, ranunculus, rosas rosadas, dragón, baby's breath, follajes de montaña de Tegucigalpa y kokedamas." />
 
-  <!-- Open Graph alineado con preview.jpeg y URL HTTPS absoluta -->
+  <!-- URL canónica y Open Graph alineados con /Fleur/ y preview.jpeg -->
+  <link rel="canonical" href="https://laserbeam-creator.github.io/Fleur/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="FLEUR · Flores, Kokedamas &amp; Eventos" />
+  <meta property="og:site_name" content="FLEUR" />
+  <meta property="og:title" content="FLEUR · Flores, Kokedamas &amp; Eventos en Tegucigalpa" />
   <meta property="og:description" content="Atelier floral en Tegucigalpa: lisianthus, ranunculus, rosas rosadas, follajes de montaña y kokedamas." />
-  <meta property="og:url" content="https://laserbeam-creator.github.io/fleur-hn/?v=9" />
-  <meta property="og:image" content="https://laserbeam-creator.github.io/fleur-hn/preview.jpeg?v=9" />
+  <meta property="og:url" content="https://laserbeam-creator.github.io/Fleur/?v=10" />
+  <meta property="og:image" content="https://laserbeam-creator.github.io/Fleur/preview.jpeg?v=10" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FLEUR · Flores, Kokedamas &amp; Eventos" />
+  <meta name="twitter:description" content="Arreglos de autor, kokedamas y diseño floral en Tegucigalpa." />
+  <meta name="twitter:image" content="https://laserbeam-creator.github.io/Fleur/preview.jpeg?v=10" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,7 +53,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     .container {
@@ -54,9 +64,9 @@
 
     /* Banner principal centrado y completo en PC y móvil */
     .banner-top {
-      background: #f7dce2;
+      background: linear-gradient(180deg, #fcebf0 0%, #f5d6de 100%);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0;
+      padding: 16px 0;
     }
 
     .banner-frame {
@@ -65,8 +75,10 @@
       justify-content: center;
       width: 100%;
       overflow: hidden;
-      border-radius: 18px;
-      background: #fdecef;
+      border-radius: 20px;
+      background: #fff7f9;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(156, 79, 99, 0.14);
     }
 
     .banner-frame img {
@@ -83,14 +95,14 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.88) 0%, transparent 42%),
         radial-gradient(circle at 88% 20%, rgba(217, 138, 156, 0.35) 0%, transparent 48%),
         linear-gradient(135deg, #fdecef 0%, #f7d9e1 52%, #efe5e8 100%);
       border-bottom: 1px solid var(--border);
     }
 
     .hero-inner {
-      padding: 34px 0 36px;
+      padding: 34px 0 38px;
       text-align: center;
     }
 
@@ -98,7 +110,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       border: 1px solid rgba(156, 79, 99, 0.18);
       color: var(--rose-deep);
       font-size: 11px;
@@ -112,7 +124,7 @@
     .logo-fleur {
       margin: 14px 0 6px;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(3rem, 7vw, 4.9rem);
+      font-size: clamp(3.1rem, 7vw, 5rem);
       font-weight: 600;
       line-height: 0.95;
       letter-spacing: 0.08em;
@@ -145,7 +157,7 @@
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border);
       color: var(--moss);
       font-size: 12px;
@@ -153,6 +165,27 @@
       padding: 6px 12px;
       border-radius: 999px;
     }
+
+    .share-strip {
+      margin-top: 16px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .share-btn {
+      background: #fff;
+      color: var(--rose-deep);
+      border: 1px solid rgba(156, 79, 99, 0.25);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .share-btn:hover { background: var(--rose-pastel); }
 
     .controls {
       display: flex;
@@ -215,7 +248,10 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease;
     }
+
+    .card:hover { transform: translateY(-3px); }
 
     .thumb {
       position: relative;
@@ -243,7 +279,7 @@
       text-align: center;
       flex-direction: column;
       background:
-        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.9), transparent 55%),
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.92), transparent 55%),
         linear-gradient(135deg, #fae3e9 0%, #e5eee8 100%);
     }
 
@@ -277,7 +313,7 @@
       top: 12px;
       left: 12px;
       z-index: 2;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--rose-deep);
       border: 1px solid rgba(156, 79, 99, 0.16);
       font-size: 11px;
@@ -336,7 +372,7 @@
     .btn-primary:hover { background: #7f3d4e; }
     .btn-ghost { background: var(--rose-pastel); color: var(--rose-deep); flex: 0 0 auto; }
 
-    .section { margin-top: 44px; }
+    .section { margin-top: 46px; }
 
     .section-head {
       display: flex;
@@ -375,12 +411,23 @@
     .service-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .service-card .btn { margin-top: auto; }
 
+    .footer-note {
+      margin-top: 38px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(42, 33, 36, 0.95);
+      background: rgba(42, 33, 36, 0.96);
       backdrop-filter: blur(10px);
       color: #fff;
       padding: 12px 18px;
@@ -411,7 +458,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(25, 18, 21, 0.88);
+      background: rgba(25, 18, 21, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
@@ -421,8 +468,8 @@
 
     .lightbox.open { display: flex; }
 
-    .lightbox-box { position: relative; max-width: 780px; width: 100%; text-align: center; }
-    .lightbox-box img { max-width: 100%; max-height: 80vh; border-radius: 16px; object-fit: contain; }
+    .lightbox-box { position: relative; max-width: 820px; width: 100%; text-align: center; }
+    .lightbox-box img { max-width: 100%; max-height: 82vh; border-radius: 16px; object-fit: contain; }
 
     .lightbox-close {
       position: absolute;
@@ -452,7 +499,7 @@
       <div class="banner-frame">
         <img
           id="previewBanner"
-          src="./preview.jpeg?v=9"
+          src="./preview.jpeg?v=10"
           alt="FLEUR · Portada y arreglos florales en Tegucigalpa"
           decoding="async"
         />
@@ -474,6 +521,10 @@
         <span class="pill">Envíos en Tegucigalpa</span>
         <span class="pill">Kokedama artesanal</span>
         <span class="pill">Eventos &amp; bodas</span>
+      </div>
+      <div class="share-strip">
+        <button class="share-btn" type="button" id="copyFreshLinkBtn">Copiar enlace con ?v=10</button>
+        <button class="share-btn" type="button" id="shareNativeBtn">Compartir FLEUR</button>
       </div>
     </div>
   </header>
@@ -506,6 +557,10 @@
       </div>
       <div class="services-grid" id="servicesGrid"></div>
     </section>
+
+    <div class="footer-note">
+      FLEUR · Tegucigalpa, Honduras · Sujeto a disponibilidad de flor y follaje de temporada.
+    </div>
   </main>
 
   <div class="bottom-bar">
@@ -523,9 +578,10 @@
   </div>
 
   <script>
-    // Número codificado en Base64 (+50495042908) para no exponerlo en texto plano al cargar[cite: 1]
+    // Número codificado en Base64 (+50495042908) para no exponerlo en texto plano al cargar
     const WA_B64 = "NTA0OTUwNDI5MDg=";
     const getWhatsappNumber = () => atob(WA_B64);
+    const SHARE_URL = "https://laserbeam-creator.github.io/Fleur/?v=10";
 
     const CATALOG_ITEMS = [
       {
@@ -610,6 +666,8 @@
     const statusText = document.getElementById("statusText");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
+    const copyFreshLinkBtn = document.getElementById("copyFreshLinkBtn");
+    const shareNativeBtn = document.getElementById("shareNativeBtn");
 
     let activeCategory = "all";
 
@@ -617,6 +675,30 @@
       const url = `https://wa.me/${getWhatsappNumber()}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
+
+    copyFreshLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SHARE_URL);
+        copyFreshLinkBtn.textContent = "¡Copiado!";
+        setTimeout(() => { copyFreshLinkBtn.textContent = "Copiar enlace con ?v=10"; }, 1800);
+      } catch {
+        prompt("Copia este enlace:", SHARE_URL);
+      }
+    });
+
+    shareNativeBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "FLEUR · Flores, Kokedamas & Eventos",
+            text: "Arreglos florales y kokedamas en Tegucigalpa",
+            url: SHARE_URL
+          });
+          return;
+        } catch {}
+      }
+      openWhatsApp(`Mira el catálogo de FLEUR: ${SHARE_URL}`);
+    });
 
     function renderCatalog() {
       const q = searchInput.value.trim().toLowerCase();
